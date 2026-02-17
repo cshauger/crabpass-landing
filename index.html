@@ -3,415 +3,324 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>CrabPass - Your AI Assistant in 60 Seconds</title>
-    <meta name="description" content="Get a personal AI assistant with email, file storage, and Google Drive integration. No code, no config, no waiting.">
+    <title>CrabPass - Your AI Assistant That Actually Does Stuff</title>
+    <meta name="description" content="The only AI assistant with email, storage, and a free tier. Live in 60 seconds on Telegram.">
     <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🦀</text></svg>">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
         
         :root {
             --primary: #FF6B35;
-            --primary-dark: #E55A2B;
-            --dark: #1a1a2e;
-            --darker: #16162a;
-            --light: #ffffff;
-            --gray: #a0a0a0;
-            --card-bg: #232340;
+            --primary-dark: #E85A2A;
+            --dark: #0f0f0f;
+            --darker: #080808;
+            --gray-900: #171717;
+            --gray-800: #262626;
+            --gray-600: #525252;
+            --gray-400: #a3a3a3;
+            --white: #fafafa;
         }
         
         body {
-            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, sans-serif;
+            font-family: 'Inter', -apple-system, sans-serif;
             background: var(--dark);
-            color: var(--light);
+            color: var(--white);
             line-height: 1.6;
         }
         
-        .container {
-            max-width: 1200px;
-            margin: 0 auto;
-            padding: 0 20px;
-        }
+        .container { max-width: 1200px; margin: 0 auto; padding: 0 24px; }
         
-        /* Navigation */
+        /* Nav */
         nav {
-            padding: 20px 0;
-            position: fixed;
-            width: 100%;
-            top: 0;
-            background: rgba(26, 26, 46, 0.95);
-            backdrop-filter: blur(10px);
-            z-index: 1000;
+            position: fixed; top: 0; width: 100%; z-index: 100;
+            background: rgba(15,15,15,0.8); backdrop-filter: blur(20px);
+            border-bottom: 1px solid var(--gray-800);
         }
-        
-        nav .container {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-        }
-        
-        .logo {
-            font-size: 1.5rem;
-            font-weight: bold;
-            text-decoration: none;
-            color: var(--light);
-        }
-        
-        .logo span {
-            margin-right: 8px;
-        }
-        
-        .nav-links a {
-            color: var(--gray);
-            text-decoration: none;
-            margin-left: 30px;
-            transition: color 0.3s;
-        }
-        
-        .nav-links a:hover {
-            color: var(--light);
-        }
+        nav .container { display: flex; justify-content: space-between; align-items: center; height: 72px; }
+        .logo { font-size: 1.5rem; font-weight: 700; color: var(--white); text-decoration: none; display: flex; align-items: center; gap: 8px; }
+        .nav-links { display: flex; gap: 32px; align-items: center; }
+        .nav-links a { color: var(--gray-400); text-decoration: none; font-size: 0.95rem; transition: color 0.2s; }
+        .nav-links a:hover { color: var(--white); }
         
         .btn {
-            display: inline-block;
-            padding: 12px 28px;
-            background: var(--primary);
-            color: var(--light);
-            text-decoration: none;
-            border-radius: 8px;
-            font-weight: 600;
-            transition: all 0.3s;
+            display: inline-flex; align-items: center; gap: 8px;
+            padding: 12px 24px; border-radius: 8px; font-weight: 600;
+            text-decoration: none; transition: all 0.2s; font-size: 0.95rem;
         }
+        .btn-primary { background: var(--primary); color: white; }
+        .btn-primary:hover { background: var(--primary-dark); transform: translateY(-1px); }
+        .btn-secondary { background: var(--gray-800); color: var(--white); border: 1px solid var(--gray-600); }
+        .btn-secondary:hover { background: var(--gray-900); border-color: var(--gray-400); }
+        .btn-large { padding: 16px 32px; font-size: 1.1rem; }
         
-        .btn:hover {
-            background: var(--primary-dark);
-            transform: translateY(-2px);
-        }
-        
-        .btn-outline {
-            background: transparent;
-            border: 2px solid var(--primary);
-        }
-        
-        .btn-outline:hover {
-            background: var(--primary);
-        }
-        
-        /* Hero */
+        /* Hero - Zoom style: simple, focused */
         .hero {
             padding: 160px 0 100px;
             text-align: center;
+            background: radial-gradient(ellipse at top, var(--gray-900) 0%, var(--dark) 60%);
         }
-        
+        .hero-badge {
+            display: inline-block; padding: 6px 16px; background: var(--gray-800);
+            border-radius: 20px; font-size: 0.85rem; color: var(--primary);
+            margin-bottom: 24px; border: 1px solid var(--gray-600);
+        }
         .hero h1 {
-            font-size: 3.5rem;
-            margin-bottom: 20px;
-            line-height: 1.2;
+            font-size: clamp(2.5rem, 6vw, 4rem);
+            font-weight: 800; line-height: 1.1;
+            margin-bottom: 24px;
         }
-        
-        .hero h1 span {
-            color: var(--primary);
+        .hero h1 span { color: var(--primary); }
+        .hero .subtitle {
+            font-size: 1.25rem; color: var(--gray-400);
+            max-width: 600px; margin: 0 auto 40px;
         }
+        .hero-cta { display: flex; gap: 16px; justify-content: center; flex-wrap: wrap; }
         
-        .hero p {
-            font-size: 1.3rem;
-            color: var(--gray);
-            margin-bottom: 40px;
+        .hero-visual {
+            margin-top: 60px;
+            background: var(--gray-900);
+            border: 1px solid var(--gray-800);
+            border-radius: 16px;
+            padding: 24px;
             max-width: 600px;
             margin-left: auto;
             margin-right: auto;
         }
+        .chat-line { display: flex; gap: 12px; margin: 16px 0; align-items: flex-start; }
+        .chat-avatar { width: 32px; height: 32px; border-radius: 50%; background: var(--gray-800); display: flex; align-items: center; justify-content: center; font-size: 14px; flex-shrink: 0; }
+        .chat-avatar.user { background: var(--primary); }
+        .chat-bubble { background: var(--gray-800); padding: 12px 16px; border-radius: 12px; max-width: 400px; }
+        .chat-bubble.bot { background: var(--gray-900); border: 1px solid var(--gray-800); }
         
-        .hero-buttons {
-            display: flex;
-            gap: 20px;
-            justify-content: center;
-            flex-wrap: wrap;
+        /* Problems - like RunClaw */
+        .problems {
+            padding: 100px 0;
+            border-top: 1px solid var(--gray-800);
         }
-        
-        .hero-image {
-            margin-top: 60px;
-            padding: 20px;
-            background: var(--card-bg);
-            border-radius: 16px;
-            max-width: 700px;
-            margin-left: auto;
-            margin-right: auto;
+        .section-label { 
+            text-transform: uppercase; letter-spacing: 2px; font-size: 0.85rem; 
+            color: var(--primary); margin-bottom: 16px; font-weight: 600;
         }
+        .section-title { font-size: 2.5rem; font-weight: 700; margin-bottom: 60px; }
         
-        .chat-demo {
-            text-align: left;
-            font-family: monospace;
-            font-size: 0.95rem;
+        .problems-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 24px;
         }
-        
-        .chat-demo .user {
-            color: #4CAF50;
+        .problem-card {
+            background: var(--gray-900);
+            border: 1px solid var(--gray-800);
+            border-radius: 12px;
+            padding: 32px;
         }
+        .problem-card .icon { font-size: 2rem; margin-bottom: 16px; }
+        .problem-card h3 { font-size: 1.2rem; margin-bottom: 8px; color: var(--white); }
+        .problem-card p { color: var(--gray-400); }
+        .problem-card .solution { margin-top: 16px; color: var(--primary); font-weight: 500; }
         
-        .chat-demo .bot {
-            color: var(--primary);
-        }
-        
-        .chat-demo p {
-            margin: 10px 0;
-            font-size: 0.95rem;
-            color: var(--light);
-        }
-        
-        /* Features */
+        /* Features - clean grid */
         .features {
             padding: 100px 0;
+            border-top: 1px solid var(--gray-800);
         }
-        
-        .section-title {
-            text-align: center;
-            font-size: 2.5rem;
-            margin-bottom: 60px;
-        }
-        
         .features-grid {
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-            gap: 30px;
+            gap: 24px;
         }
-        
         .feature-card {
-            background: var(--card-bg);
-            padding: 30px;
+            background: var(--gray-900);
+            border: 1px solid var(--gray-800);
             border-radius: 12px;
-            transition: transform 0.3s;
+            padding: 32px;
+            transition: border-color 0.2s;
         }
+        .feature-card:hover { border-color: var(--gray-600); }
+        .feature-card .icon { font-size: 2.5rem; margin-bottom: 20px; }
+        .feature-card h3 { font-size: 1.2rem; margin-bottom: 8px; }
+        .feature-card p { color: var(--gray-400); font-size: 0.95rem; }
         
-        .feature-card:hover {
-            transform: translateY(-5px);
-        }
-        
-        .feature-icon {
-            font-size: 2.5rem;
-            margin-bottom: 15px;
-        }
-        
-        .feature-card h3 {
-            font-size: 1.3rem;
-            margin-bottom: 10px;
-        }
-        
-        .feature-card p {
-            color: var(--gray);
-        }
-        
-        /* How it works */
+        /* How it works - Zoom style simplicity */
         .how-it-works {
             padding: 100px 0;
-            background: var(--darker);
+            border-top: 1px solid var(--gray-800);
+            text-align: center;
         }
-        
         .steps {
             display: flex;
             justify-content: center;
-            gap: 40px;
+            gap: 60px;
             flex-wrap: wrap;
+            margin-top: 60px;
         }
-        
         .step {
-            text-align: center;
             max-width: 280px;
         }
-        
         .step-number {
-            width: 60px;
-            height: 60px;
+            width: 64px; height: 64px;
             background: var(--primary);
             border-radius: 50%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 1.5rem;
-            font-weight: bold;
+            display: flex; align-items: center; justify-content: center;
+            font-size: 1.5rem; font-weight: 700;
             margin: 0 auto 20px;
         }
+        .step h3 { font-size: 1.2rem; margin-bottom: 8px; }
+        .step p { color: var(--gray-400); }
         
-        .step h3 {
-            margin-bottom: 10px;
-        }
-        
-        .step p {
-            color: var(--gray);
-        }
-        
-        /* Pricing */
+        /* Pricing - simple like Zoom */
         .pricing {
             padding: 100px 0;
+            border-top: 1px solid var(--gray-800);
         }
-        
         .pricing-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-            gap: 30px;
-            max-width: 1000px;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 24px;
+            max-width: 900px;
             margin: 0 auto;
         }
-        
         .price-card {
-            background: var(--card-bg);
-            padding: 40px 30px;
-            border-radius: 12px;
+            background: var(--gray-900);
+            border: 1px solid var(--gray-800);
+            border-radius: 16px;
+            padding: 40px 32px;
             text-align: center;
+        }
+        .price-card.featured {
+            border-color: var(--primary);
             position: relative;
         }
-        
-        .price-card.featured {
-            border: 2px solid var(--primary);
-            transform: scale(1.05);
-        }
-        
         .price-card.featured::before {
-            content: 'Popular';
-            position: absolute;
-            top: -12px;
-            left: 50%;
-            transform: translateX(-50%);
-            background: var(--primary);
-            padding: 4px 16px;
-            border-radius: 20px;
-            font-size: 0.85rem;
-            font-weight: 600;
+            content: 'Most Popular';
+            position: absolute; top: -12px; left: 50%; transform: translateX(-50%);
+            background: var(--primary); color: white;
+            padding: 4px 16px; border-radius: 20px; font-size: 0.8rem; font-weight: 600;
         }
+        .price-card h3 { font-size: 1.3rem; margin-bottom: 8px; }
+        .price-card .price { font-size: 3rem; font-weight: 700; margin: 16px 0; }
+        .price-card .price span { font-size: 1rem; color: var(--gray-400); }
+        .price-card .desc { color: var(--gray-400); margin-bottom: 24px; }
+        .price-card ul { text-align: left; margin: 24px 0; list-style: none; }
+        .price-card li { padding: 8px 0; color: var(--gray-400); display: flex; align-items: center; gap: 8px; }
+        .price-card li::before { content: '✓'; color: var(--primary); font-weight: bold; }
         
-        .price-card h3 {
-            font-size: 1.5rem;
-            margin-bottom: 10px;
+        /* FAQ */
+        .faq {
+            padding: 100px 0;
+            border-top: 1px solid var(--gray-800);
         }
-        
-        .price {
-            font-size: 3rem;
-            font-weight: bold;
-            margin-bottom: 5px;
+        .faq-list {
+            max-width: 700px;
+            margin: 0 auto;
         }
-        
-        .price span {
-            font-size: 1rem;
-            color: var(--gray);
+        .faq-item {
+            border-bottom: 1px solid var(--gray-800);
+            padding: 24px 0;
         }
-        
-        .price-card ul {
-            list-style: none;
-            margin: 25px 0;
-            text-align: left;
-        }
-        
-        .price-card li {
-            padding: 10px 0;
-            border-bottom: 1px solid rgba(255,255,255,0.1);
-            color: var(--gray);
-        }
-        
-        .price-card li::before {
-            content: '✓ ';
-            color: var(--primary);
-        }
+        .faq-item h3 { font-size: 1.1rem; margin-bottom: 12px; cursor: pointer; }
+        .faq-item p { color: var(--gray-400); }
         
         /* CTA */
         .cta {
             padding: 100px 0;
             text-align: center;
-            background: linear-gradient(135deg, var(--primary) 0%, #ff8f6b 100%);
+            background: linear-gradient(180deg, var(--dark) 0%, var(--gray-900) 100%);
         }
-        
-        .cta h2 {
-            font-size: 2.5rem;
-            margin-bottom: 20px;
-        }
-        
-        .cta p {
-            font-size: 1.2rem;
-            margin-bottom: 30px;
-            opacity: 0.9;
-        }
-        
-        .cta .btn {
-            background: var(--dark);
-            color: var(--light);
-        }
-        
-        .cta .btn:hover {
-            background: var(--darker);
-        }
+        .cta h2 { font-size: 2.5rem; margin-bottom: 16px; }
+        .cta p { color: var(--gray-400); font-size: 1.2rem; margin-bottom: 32px; }
         
         /* Footer */
         footer {
-            padding: 60px 0;
+            padding: 40px 0;
+            border-top: 1px solid var(--gray-800);
             text-align: center;
-            color: var(--gray);
+            color: var(--gray-400);
         }
+        footer a { color: var(--gray-400); text-decoration: none; margin: 0 16px; }
+        footer a:hover { color: var(--white); }
         
-        footer a {
-            color: var(--gray);
-            text-decoration: none;
-            margin: 0 15px;
-        }
-        
-        footer a:hover {
-            color: var(--light);
-        }
-        
-        .footer-links {
-            margin-bottom: 20px;
-        }
-        
-        /* Mobile */
         @media (max-width: 768px) {
-            .hero h1 {
-                font-size: 2.5rem;
-            }
-            
-            .nav-links {
-                display: none;
-            }
-            
-            .price-card.featured {
-                transform: none;
-            }
-            
-            .section-title {
-                font-size: 2rem;
-            }
+            .nav-links { display: none; }
+            .hero h1 { font-size: 2.2rem; }
+            .steps { gap: 40px; }
+            .section-title { font-size: 2rem; }
         }
     </style>
 </head>
 <body>
     <nav>
         <div class="container">
-            <a href="#" class="logo"><span>🦀</span>CrabPass</a>
+            <a href="#" class="logo">🦀 CrabPass</a>
             <div class="nav-links">
                 <a href="#features">Features</a>
-                <a href="#how-it-works">How it Works</a>
                 <a href="#pricing">Pricing</a>
-                <a href="https://t.me/CrabPassBot" class="btn">Get Started</a>
+                <a href="#faq">FAQ</a>
+                <a href="https://t.me/CrabPassBot" class="btn btn-primary">Get Started Free</a>
             </div>
         </div>
     </nav>
     
     <section class="hero">
         <div class="container">
-            <h1>Your AI Assistant<br><span>in 60 Seconds</span></h1>
-            <p>Get a personal AI assistant with email, file storage, and Google Drive. No code, no config, no waiting.</p>
-            <div class="hero-buttons">
-                <a href="https://t.me/CrabPassBot" class="btn">Start Free on Telegram</a>
-                <a href="#how-it-works" class="btn btn-outline">See How It Works</a>
+            <div class="hero-badge">✨ Free tier available</div>
+            <h1>Your AI assistant that<br><span>actually does stuff</span></h1>
+            <p class="subtitle">Email, file storage, Google Drive sync. Not just another chatbot. Live in 60 seconds on Telegram.</p>
+            <div class="hero-cta">
+                <a href="https://t.me/CrabPassBot" class="btn btn-primary btn-large">Start Free →</a>
+                <a href="#how-it-works" class="btn btn-secondary btn-large">See how it works</a>
             </div>
             
-            <div class="hero-image">
-                <div class="chat-demo">
-                    <p><span class="user">You:</span> Email john@example.com saying I'll be 10 minutes late to the meeting</p>
-                    <p><span class="bot">🦀 CrabPass:</span> 📧 Ready to send:</p>
-                    <p>To: john@example.com<br>Subject: Running Late<br><br>Hi John, I'll be about 10 minutes late to our meeting. See you soon!</p>
-                    <p><span class="user">You:</span> ✅ Send</p>
-                    <p><span class="bot">🦀 CrabPass:</span> ✅ Email sent!</p>
+            <div class="hero-visual">
+                <div class="chat-line">
+                    <div class="chat-avatar user">You</div>
+                    <div class="chat-bubble">Email sarah@acme.com that I'll be 10 min late to our meeting</div>
+                </div>
+                <div class="chat-line">
+                    <div class="chat-avatar">🦀</div>
+                    <div class="chat-bubble bot">
+                        📧 Ready to send:<br><br>
+                        <strong>To:</strong> sarah@acme.com<br>
+                        <strong>Subject:</strong> Running Late<br><br>
+                        Hi Sarah, I'll be about 10 minutes late...<br><br>
+                        <span style="color: var(--primary)">[✓ Send]</span> <span style="color: var(--gray-400)">[Cancel]</span>
+                    </div>
+                </div>
+                <div class="chat-line">
+                    <div class="chat-avatar user">You</div>
+                    <div class="chat-bubble">✓ Send</div>
+                </div>
+                <div class="chat-line">
+                    <div class="chat-avatar">🦀</div>
+                    <div class="chat-bubble bot">✅ Email sent!</div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <section class="problems" id="problems">
+        <div class="container">
+            <div class="section-label">The Problem</div>
+            <h2 class="section-title">Tired of AI that just... talks?</h2>
+            <div class="problems-grid">
+                <div class="problem-card">
+                    <div class="icon">😤</div>
+                    <h3>API Keys & Config Hell</h3>
+                    <p>Other AI assistants need API keys, OAuth setup, server config. Hours of work before you can say "hello".</p>
+                    <div class="solution">→ CrabPass: Message a bot. Done.</div>
+                </div>
+                <div class="problem-card">
+                    <div class="icon">💬</div>
+                    <h3>Chatbots That Just Chat</h3>
+                    <p>Most AI assistants can only talk. They can't send emails, store files, or actually do anything useful.</p>
+                    <div class="solution">→ CrabPass: Email, storage, actions built-in.</div>
+                </div>
+                <div class="problem-card">
+                    <div class="icon">💸</div>
+                    <h3>$20-100/month to Start</h3>
+                    <p>Competitors charge $20-100/month with no free tier. You pay before you even know if it works.</p>
+                    <div class="solution">→ CrabPass: Free tier. Forever.</div>
                 </div>
             </div>
         </div>
@@ -419,37 +328,38 @@
     
     <section class="features" id="features">
         <div class="container">
-            <h2 class="section-title">Everything You Need</h2>
+            <div class="section-label">Features</div>
+            <h2 class="section-title">Everything a real assistant needs</h2>
             <div class="features-grid">
                 <div class="feature-card">
-                    <div class="feature-icon">📧</div>
-                    <h3>Email Integration</h3>
-                    <p>Send and receive emails through your bot. Get notified instantly when emails arrive.</p>
+                    <div class="icon">📧</div>
+                    <h3>Email Send & Receive</h3>
+                    <p>Your bot gets its own email address. Send emails naturally: "Email John about tomorrow's meeting."</p>
                 </div>
                 <div class="feature-card">
-                    <div class="feature-icon">📁</div>
+                    <div class="icon">📁</div>
                     <h3>File Storage</h3>
-                    <p>Send photos, documents, and files to your bot. Retrieve them anytime, anywhere.</p>
+                    <p>Send photos, documents, anything. Your bot stores them and retrieves them on command.</p>
                 </div>
                 <div class="feature-card">
-                    <div class="feature-icon">☁️</div>
+                    <div class="icon">☁️</div>
                     <h3>Google Drive Sync</h3>
-                    <p>Connect your Google Drive for permanent storage. Access files from any device.</p>
+                    <p>Connect your Drive for permanent storage. Access your files from any device.</p>
                 </div>
                 <div class="feature-card">
-                    <div class="feature-icon">💬</div>
+                    <div class="icon">💬</div>
                     <h3>Natural Language</h3>
-                    <p>Just talk to your bot like a human. No commands to memorize.</p>
+                    <p>No commands to memorize. Just talk like you would to a human assistant.</p>
                 </div>
                 <div class="feature-card">
-                    <div class="feature-icon">⚡</div>
-                    <h3>Instant Setup</h3>
-                    <p>Start chatting in seconds. No API keys, no OAuth flows, no server config.</p>
+                    <div class="icon">⚡</div>
+                    <h3>60 Second Setup</h3>
+                    <p>Open Telegram. Message the bot. You're live. No API keys, no config, no waiting.</p>
                 </div>
                 <div class="feature-card">
-                    <div class="feature-icon">🔒</div>
+                    <div class="icon">🔒</div>
                     <h3>Your Data, Your Control</h3>
-                    <p>Files sync to your own Google Drive. You own your data.</p>
+                    <p>Files sync to YOUR Google Drive. We don't store your personal data.</p>
                 </div>
             </div>
         </div>
@@ -457,22 +367,23 @@
     
     <section class="how-it-works" id="how-it-works">
         <div class="container">
-            <h2 class="section-title">How It Works</h2>
+            <div class="section-label">How It Works</div>
+            <h2 class="section-title">Live in 60 seconds. Really.</h2>
             <div class="steps">
                 <div class="step">
                     <div class="step-number">1</div>
-                    <h3>Message the Bot</h3>
-                    <p>Open Telegram and start a chat with @CrabPassBot</p>
+                    <h3>Open Telegram</h3>
+                    <p>Download Telegram if you don't have it. It's free.</p>
                 </div>
                 <div class="step">
                     <div class="step-number">2</div>
-                    <h3>Create Your Assistant</h3>
-                    <p>Follow the simple setup to get your personal AI bot</p>
+                    <h3>Message @CrabPassBot</h3>
+                    <p>Say "Create my assistant" and follow the prompts.</p>
                 </div>
                 <div class="step">
                     <div class="step-number">3</div>
                     <h3>Start Using It</h3>
-                    <p>Send emails, store files, and chat naturally</p>
+                    <p>Send emails, store files, chat naturally. It just works.</p>
                 </div>
             </div>
         </div>
@@ -480,40 +391,69 @@
     
     <section class="pricing" id="pricing">
         <div class="container">
-            <h2 class="section-title">Simple Pricing</h2>
+            <div class="section-label">Pricing</div>
+            <h2 class="section-title" style="text-align: center;">Simple, transparent pricing</h2>
             <div class="pricing-grid">
                 <div class="price-card">
                     <h3>Free</h3>
                     <div class="price">$0<span>/mo</span></div>
+                    <p class="desc">Perfect for trying it out</p>
                     <ul>
                         <li>Basic AI assistant</li>
                         <li>Telegram messaging</li>
-                        <li>Limited storage</li>
+                        <li>Limited file storage</li>
                         <li>Community support</li>
                     </ul>
-                    <a href="https://t.me/CrabPassBot" class="btn btn-outline">Get Started</a>
+                    <a href="https://t.me/CrabPassBot" class="btn btn-secondary" style="width: 100%;">Get Started</a>
                 </div>
                 <div class="price-card featured">
                     <h3>Starter</h3>
                     <div class="price">$9<span>/mo</span></div>
+                    <p class="desc">For personal productivity</p>
                     <ul>
-                        <li>Smarter AI model</li>
+                        <li>Smarter AI (Claude Sonnet)</li>
                         <li>Email send & receive</li>
                         <li>Google Drive sync</li>
                         <li>Priority support</li>
                     </ul>
-                    <a href="https://t.me/CrabPassBot" class="btn">Upgrade</a>
+                    <a href="https://t.me/CrabPassBot" class="btn btn-primary" style="width: 100%;">Start Free Trial</a>
                 </div>
                 <div class="price-card">
                     <h3>Pro</h3>
                     <div class="price">$29<span>/mo</span></div>
+                    <p class="desc">Maximum power</p>
                     <ul>
-                        <li>Most powerful AI</li>
+                        <li>Most powerful AI (Claude Opus)</li>
                         <li>Unlimited storage</li>
                         <li>Calendar integration</li>
-                        <li>1:1 onboarding</li>
+                        <li>1:1 onboarding call</li>
                     </ul>
-                    <a href="https://t.me/CrabPassBot" class="btn btn-outline">Contact Us</a>
+                    <a href="https://t.me/CrabPassBot" class="btn btn-secondary" style="width: 100%;">Contact Us</a>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <section class="faq" id="faq">
+        <div class="container">
+            <div class="section-label">FAQ</div>
+            <h2 class="section-title" style="text-align: center;">Common questions</h2>
+            <div class="faq-list">
+                <div class="faq-item">
+                    <h3>Why Telegram?</h3>
+                    <p>Telegram is fast, free, works on all devices, and has the best bot platform. No app to download if you already use it. We'll add WhatsApp, Discord, and more soon.</p>
+                </div>
+                <div class="faq-item">
+                    <h3>How is this different from ChatGPT?</h3>
+                    <p>ChatGPT can only chat. CrabPass can send emails, store your files, sync with Google Drive, and actually take actions on your behalf. It's an assistant, not just a chatbot.</p>
+                </div>
+                <div class="faq-item">
+                    <h3>Is my data safe?</h3>
+                    <p>Files sync to YOUR Google Drive - we don't store them. Conversations are encrypted. We can't read your emails or files.</p>
+                </div>
+                <div class="faq-item">
+                    <h3>Can I really use it for free?</h3>
+                    <p>Yes. The free tier is real and permanent. We make money from paid tiers with smarter AI and more features.</p>
                 </div>
             </div>
         </div>
@@ -521,20 +461,20 @@
     
     <section class="cta">
         <div class="container">
-            <h2>Ready to Get Your AI Assistant?</h2>
-            <p>Join thousands of users who manage their digital life with CrabPass</p>
-            <a href="https://t.me/CrabPassBot" class="btn">Start Free on Telegram →</a>
+            <h2>Ready to get stuff done?</h2>
+            <p>Join the AI assistant that actually helps.</p>
+            <a href="https://t.me/CrabPassBot" class="btn btn-primary btn-large">Start Free on Telegram →</a>
         </div>
     </section>
     
     <footer>
         <div class="container">
-            <div class="footer-links">
-                <a href="mailto:hello@crabpass.ai">Contact</a>
+            <p>
+                <a href="mailto:hello@crabpass.com">Contact</a>
                 <a href="#">Privacy</a>
                 <a href="#">Terms</a>
-            </div>
-            <p>© 2026 CrabPass. Powered by ClawSign.</p>
+            </p>
+            <p style="margin-top: 16px;">© 2026 CrabPass. Built with 🦀</p>
         </div>
     </footer>
 </body>
